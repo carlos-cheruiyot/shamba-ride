@@ -10,18 +10,31 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as OnboardingRouteImport } from './routes/onboarding'
+import { Route as MarketRouteImport } from './routes/market'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as JobsIndexRouteImport } from './routes/jobs.index'
 import { Route as RequestTransportRouteImport } from './routes/request.transport'
 import { Route as RequestMachineRouteImport } from './routes/request.machine'
+import { Route as JobsJobIdRouteImport } from './routes/jobs.$jobId'
 
 const OnboardingRoute = OnboardingRouteImport.update({
   id: '/onboarding',
   path: '/onboarding',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MarketRoute = MarketRouteImport.update({
+  id: '/market',
+  path: '/market',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JobsIndexRoute = JobsIndexRouteImport.update({
+  id: '/jobs/',
+  path: '/jobs/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RequestTransportRoute = RequestTransportRouteImport.update({
@@ -34,44 +47,78 @@ const RequestMachineRoute = RequestMachineRouteImport.update({
   path: '/request/machine',
   getParentRoute: () => rootRouteImport,
 } as any)
+const JobsJobIdRoute = JobsJobIdRouteImport.update({
+  id: '/jobs/$jobId',
+  path: '/jobs/$jobId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/market': typeof MarketRoute
   '/onboarding': typeof OnboardingRoute
+  '/jobs/$jobId': typeof JobsJobIdRoute
   '/request/machine': typeof RequestMachineRoute
   '/request/transport': typeof RequestTransportRoute
+  '/jobs/': typeof JobsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/market': typeof MarketRoute
   '/onboarding': typeof OnboardingRoute
+  '/jobs/$jobId': typeof JobsJobIdRoute
   '/request/machine': typeof RequestMachineRoute
   '/request/transport': typeof RequestTransportRoute
+  '/jobs': typeof JobsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/market': typeof MarketRoute
   '/onboarding': typeof OnboardingRoute
+  '/jobs/$jobId': typeof JobsJobIdRoute
   '/request/machine': typeof RequestMachineRoute
   '/request/transport': typeof RequestTransportRoute
+  '/jobs/': typeof JobsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/onboarding' | '/request/machine' | '/request/transport'
+  fullPaths:
+    | '/'
+    | '/market'
+    | '/onboarding'
+    | '/jobs/$jobId'
+    | '/request/machine'
+    | '/request/transport'
+    | '/jobs/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/onboarding' | '/request/machine' | '/request/transport'
+  to:
+    | '/'
+    | '/market'
+    | '/onboarding'
+    | '/jobs/$jobId'
+    | '/request/machine'
+    | '/request/transport'
+    | '/jobs'
   id:
     | '__root__'
     | '/'
+    | '/market'
     | '/onboarding'
+    | '/jobs/$jobId'
     | '/request/machine'
     | '/request/transport'
+    | '/jobs/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  MarketRoute: typeof MarketRoute
   OnboardingRoute: typeof OnboardingRoute
+  JobsJobIdRoute: typeof JobsJobIdRoute
   RequestMachineRoute: typeof RequestMachineRoute
   RequestTransportRoute: typeof RequestTransportRoute
+  JobsIndexRoute: typeof JobsIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -83,11 +130,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof OnboardingRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/market': {
+      id: '/market'
+      path: '/market'
+      fullPath: '/market'
+      preLoaderRoute: typeof MarketRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/jobs/': {
+      id: '/jobs/'
+      path: '/jobs'
+      fullPath: '/jobs/'
+      preLoaderRoute: typeof JobsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/request/transport': {
@@ -104,14 +165,24 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RequestMachineRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/jobs/$jobId': {
+      id: '/jobs/$jobId'
+      path: '/jobs/$jobId'
+      fullPath: '/jobs/$jobId'
+      preLoaderRoute: typeof JobsJobIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  MarketRoute: MarketRoute,
   OnboardingRoute: OnboardingRoute,
+  JobsJobIdRoute: JobsJobIdRoute,
   RequestMachineRoute: RequestMachineRoute,
   RequestTransportRoute: RequestTransportRoute,
+  JobsIndexRoute: JobsIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
