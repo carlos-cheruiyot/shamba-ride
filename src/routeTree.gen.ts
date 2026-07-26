@@ -11,6 +11,8 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as OnboardingRouteImport } from './routes/onboarding'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as RequestTransportRouteImport } from './routes/request.transport'
+import { Route as RequestMachineRouteImport } from './routes/request.machine'
 
 const OnboardingRoute = OnboardingRouteImport.update({
   id: '/onboarding',
@@ -22,31 +24,54 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RequestTransportRoute = RequestTransportRouteImport.update({
+  id: '/request/transport',
+  path: '/request/transport',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RequestMachineRoute = RequestMachineRouteImport.update({
+  id: '/request/machine',
+  path: '/request/machine',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/onboarding': typeof OnboardingRoute
+  '/request/machine': typeof RequestMachineRoute
+  '/request/transport': typeof RequestTransportRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/onboarding': typeof OnboardingRoute
+  '/request/machine': typeof RequestMachineRoute
+  '/request/transport': typeof RequestTransportRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/onboarding': typeof OnboardingRoute
+  '/request/machine': typeof RequestMachineRoute
+  '/request/transport': typeof RequestTransportRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/onboarding'
+  fullPaths: '/' | '/onboarding' | '/request/machine' | '/request/transport'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/onboarding'
-  id: '__root__' | '/' | '/onboarding'
+  to: '/' | '/onboarding' | '/request/machine' | '/request/transport'
+  id:
+    | '__root__'
+    | '/'
+    | '/onboarding'
+    | '/request/machine'
+    | '/request/transport'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   OnboardingRoute: typeof OnboardingRoute
+  RequestMachineRoute: typeof RequestMachineRoute
+  RequestTransportRoute: typeof RequestTransportRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -65,12 +90,28 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/request/transport': {
+      id: '/request/transport'
+      path: '/request/transport'
+      fullPath: '/request/transport'
+      preLoaderRoute: typeof RequestTransportRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/request/machine': {
+      id: '/request/machine'
+      path: '/request/machine'
+      fullPath: '/request/machine'
+      preLoaderRoute: typeof RequestMachineRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   OnboardingRoute: OnboardingRoute,
+  RequestMachineRoute: RequestMachineRoute,
+  RequestTransportRoute: RequestTransportRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
