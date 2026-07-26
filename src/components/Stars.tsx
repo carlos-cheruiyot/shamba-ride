@@ -12,24 +12,34 @@ export function Stars({
 }) {
   const cls = size === "lg" ? "size-7" : "size-3.5";
   return (
-    <span className="inline-flex items-center gap-0.5">
-      {[1, 2, 3, 4, 5].map((n) => (
-        <button
-          key={n}
-          type="button"
-          disabled={!onChange}
-          onClick={() => onChange?.(n)}
-          aria-label={`${n} star${n > 1 ? "s" : ""}`}
-          className={cn("transition-transform", onChange && "hover:scale-110")}
-        >
+    <span
+      className="inline-flex items-center gap-0.5"
+      role={onChange ? "group" : "img"}
+      aria-label={onChange ? undefined : `${value.toFixed(1)} out of 5 stars`}
+    >
+      {[1, 2, 3, 4, 5].map((n) => {
+        const star = (
           <Star
             className={cn(
               cls,
               n <= Math.round(value) ? "fill-accent text-accent" : "text-muted-foreground/40",
             )}
           />
-        </button>
-      ))}
+        );
+        if (!onChange) return <span key={n}>{star}</span>;
+        return (
+          <button
+            key={n}
+            type="button"
+            onClick={() => onChange(n)}
+            aria-label={`${n} star${n > 1 ? "s" : ""}`}
+            className="transition-transform hover:scale-110"
+          >
+            {star}
+          </button>
+        );
+      })}
     </span>
+
   );
 }
