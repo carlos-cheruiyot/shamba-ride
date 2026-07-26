@@ -9,6 +9,7 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as OnboardingRouteImport } from './routes/onboarding'
 import { Route as MarketRouteImport } from './routes/market'
 import { Route as IndexRouteImport } from './routes/index'
@@ -17,6 +18,11 @@ import { Route as RequestTransportRouteImport } from './routes/request.transport
 import { Route as RequestMachineRouteImport } from './routes/request.machine'
 import { Route as JobsJobIdRouteImport } from './routes/jobs.$jobId'
 
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const OnboardingRoute = OnboardingRouteImport.update({
   id: '/onboarding',
   path: '/onboarding',
@@ -57,6 +63,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/market': typeof MarketRoute
   '/onboarding': typeof OnboardingRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/jobs/$jobId': typeof JobsJobIdRoute
   '/request/machine': typeof RequestMachineRoute
   '/request/transport': typeof RequestTransportRoute
@@ -66,6 +73,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/market': typeof MarketRoute
   '/onboarding': typeof OnboardingRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/jobs/$jobId': typeof JobsJobIdRoute
   '/request/machine': typeof RequestMachineRoute
   '/request/transport': typeof RequestTransportRoute
@@ -76,6 +84,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/market': typeof MarketRoute
   '/onboarding': typeof OnboardingRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/jobs/$jobId': typeof JobsJobIdRoute
   '/request/machine': typeof RequestMachineRoute
   '/request/transport': typeof RequestTransportRoute
@@ -87,6 +96,7 @@ export interface FileRouteTypes {
     | '/'
     | '/market'
     | '/onboarding'
+    | '/sitemap.xml'
     | '/jobs/$jobId'
     | '/request/machine'
     | '/request/transport'
@@ -96,6 +106,7 @@ export interface FileRouteTypes {
     | '/'
     | '/market'
     | '/onboarding'
+    | '/sitemap.xml'
     | '/jobs/$jobId'
     | '/request/machine'
     | '/request/transport'
@@ -105,6 +116,7 @@ export interface FileRouteTypes {
     | '/'
     | '/market'
     | '/onboarding'
+    | '/sitemap.xml'
     | '/jobs/$jobId'
     | '/request/machine'
     | '/request/transport'
@@ -115,6 +127,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   MarketRoute: typeof MarketRoute
   OnboardingRoute: typeof OnboardingRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   JobsJobIdRoute: typeof JobsJobIdRoute
   RequestMachineRoute: typeof RequestMachineRoute
   RequestTransportRoute: typeof RequestTransportRoute
@@ -123,6 +136,13 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/onboarding': {
       id: '/onboarding'
       path: '/onboarding'
@@ -179,6 +199,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   MarketRoute: MarketRoute,
   OnboardingRoute: OnboardingRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   JobsJobIdRoute: JobsJobIdRoute,
   RequestMachineRoute: RequestMachineRoute,
   RequestTransportRoute: RequestTransportRoute,
@@ -187,3 +208,13 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}
